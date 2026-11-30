@@ -214,6 +214,7 @@ export type NewsroomCategory =
   | 'project-update'
   | 'highlight'
   | 'grant-announcement'
+  | 'security'
 
 export interface NewsroomPost {
   slug: string

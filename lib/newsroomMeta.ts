@@ -18,6 +18,7 @@ export const NEWSROOM_CATEGORIES: readonly NewsroomCategory[] = [
   'project-update',
   'highlight',
   'grant-announcement',
+  'security',
 ]
 
 /**
@@ -38,6 +39,7 @@ const categoryLabels: Record<NewsroomCategory, string> = {
   'project-update': 'Project Update',
   highlight: 'Highlight',
   'grant-announcement': 'Grant Announcement',
+  security: 'Security',
 }
 
 export function categoryLabel(category: NewsroomCategory): string {
