@@ -112,7 +112,7 @@ test('removing the featured flag restores the pre-item-6 result exactly', () => 
 
 // ── Real content, not a mirror ────────────────────────────────────────────────
 
-const CATEGORIES = ['perspective', 'foundation-news', 'project-update', 'highlight', 'grant-announcement']
+const CATEGORIES = ['perspective', 'foundation-news', 'project-update', 'highlight', 'grant-announcement', 'security']
 
 test('every newsroom post declares a category in the union and a valid featured flag', () => {
   const dir = path.join(process.cwd(), 'content/newsroom')

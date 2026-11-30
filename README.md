@@ -532,7 +532,7 @@ Configured in `next.config.ts` under `images.remotePatterns` for `next/image` op
 | `/donate` | Donate | BTC/Lightning/card + hashrate donation with participation steps |
 | `/telehash` | TeleHash | Countdown, participation guide, event history with photo carousels |
 | `/faq` | FAQ | Categorized Q&A accordion (sourced from old site + expanded) |
-| `/newsroom` | Newsroom | List of org-authored MDX posts (perspective, foundation news, project updates, highlights, grant announcements) |
+| `/newsroom` | Newsroom | List of org-authored MDX posts (perspective, foundation news, project updates, highlights, grant announcements, security) |
 | `/newsroom/[slug]` | Post Detail | Full article rendered from MDX with cover image and article body |
 
 ### Top Navigation
@@ -731,7 +731,7 @@ MDX files for org-authored articles. Each file is `[slug].mdx` with frontmatter:
 title: "Post Title"
 date: "2026-05-01"          # ISO date — controls sort order and display
 author: "256 Foundation"
-category: "foundation-news" # perspective | foundation-news | project-update | highlight | grant-announcement
+category: "foundation-news" # perspective | foundation-news | project-update | highlight | grant-announcement | security
 excerpt: "One-sentence summary shown on the list page and in the home page card."
 coverImage: "/newsroom/[post-slug]/banner.png"   # optional — shown at top of post
 ogImage: "/newsroom/[post-slug]/og.png"          # optional — used for social share OG image

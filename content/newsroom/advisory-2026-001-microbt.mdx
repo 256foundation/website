@@ -1,0 +1,41 @@
+---
+title: "256 Foundation Security Advisory: Issues Reported in MicroBT's WhatsMinerTool and Production Systems"
+seoTitle: "Security Advisory: MicroBT WhatsMinerTool"
+date: "2026-11-30"
+author: "256 Foundation"
+category: "security"
+excerpt: "The 256 Foundation found two security issues affecting MicroBT, the maker of WhatsMiner Bitcoin mining machines, and reported them to the company. We're withholding technical details while the issues may still be open."
+ogImage: "/newsroom/advisory-2026-001-microbt/og.png"
+featured: false
+---
+
+The 256 Foundation found two security issues affecting MicroBT, the maker of WhatsMiner Bitcoin mining machines, and reported them to the company. We haven't received a substantive response from MicroBT or confirmation that the issues are fixed, so we're publishing this summary now. We're withholding technical details while the issues may still be open.
+
+Our review of WhatsMinerTool 9.2.5, MicroBT's Windows management software, found no evidence of hidden remote-control or kill-switch functionality like the "Antbleed" mechanism disclosed in other mining hardware in 2017. We have no reason to think the issues below were deliberate.
+
+**(1) Updates and firmware (RT-2026-073a).** In the version we reviewed, the way WhatsMinerTool gets its own updates and miner firmware didn't adequately protect against tampering. We reported this to MicroBT on August 26.
+
+**(2) Customer-linked records (RT-2026-073b).** Separately, an issue in MicroBT's systems exposed customer-linked manufacturing records, including records linking machines to the customers they were built for. We notified MicroBT on October 5.
+
+Our observations date from September 2026. We can't say whether either issue has been fixed since then, or whether anyone else has found or used them.
+
+**Why this matters for operators.** In general, firmware or management software that has been tampered with can change how a miner behaves, including where its hashrate goes, how it is configured, whether it runs outside safe power and cooling limits, and whether it keeps running, and it may not show those changes to the operator. Records that link machines to customers can reveal how a company's fleet is built. Until MicroBT confirms a fix, operators may want to hold off on nonessential WhatsMiner firmware and tool updates that cannot be independently verified, and ask MicroBT directly whether these issues have been resolved and whether their records were affected.
+
+## Steps operators can take to reduce their exposure
+
+Run WhatsMinerTool on a dedicated, Internet-isolated management host with access only to required miner-management networks. Use only known-good firmware packages obtained through an independent, trusted channel, and defer nonessential updates if MicroBT cannot independently verify them. Stage updates on a small group first, retain known-good rollback firmware, and monitor firmware/configuration changes and pool connections using independent logs.
+
+These steps won't help with the second issue, since those records are held by MicroBT. Operators who want to know how MicroBT is handling it should ask MicroBT.
+
+## Timeline
+- August 26, 2026: first report to MicroBT (issue 1)
+- August 31: MicroBT acknowledges the report and asks to be put in touch with our researchers
+- September 1: report re-sent to MicroBT's contacts
+- October 5: MicroBT notified of issue 2
+- October 26 and 28: follow-ups, including to the support address MicroBT gave publicly
+- November 18: final notice to MicroBT
+- November 20: technical summary and a copy of this summary sent to MicroBT
+- November 30: this summary goes public
+
+We plan to share more detail later, without anything that would let someone exploit these issues. MicroBT can reach us at [tyler@256foundation.org](mailto:tyler@256foundation.org). Operators and researchers can reach us at [security@256foundation.org](mailto:security@256foundation.org).
+
