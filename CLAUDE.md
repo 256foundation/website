@@ -126,8 +126,8 @@ structure are in [`types/index.ts`](types/index.ts).
 
 **Newsroom posts:** add `content/newsroom/<slug>.mdx` with frontmatter
 (`title`, `date`, `author`, `category`, `excerpt`, optional `coverImage`/`ogImage`).
-`category` is one of five: `perspective`, `foundation-news`, `project-update`,
-`highlight`, `grant-announcement` (display names in `categoryLabel()`, `lib/newsroomMeta.ts`).
+`category` is one of six: `perspective`, `foundation-news`, `project-update`,
+`highlight`, `grant-announcement`, `security` (display names in `categoryLabel()`, `lib/newsroomMeta.ts`).
 Posts tagged `grant-announcement` additionally carry optional `project`, `program`
 (`core` | `general`), and `term` (format `<Duration>, <Month Year> to <Month Year>`),
 and feed the `/grants` funding log. Parsed by

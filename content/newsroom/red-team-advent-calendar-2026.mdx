@@ -1,0 +1,139 @@
+---
+title: "24 Doors in 24 Days: The 256 Red Team Opens Its Advent Calendar of Findings and Hardening"
+date: "2026-11-30"
+author: "256 Foundation"
+category: "security"
+excerpt: "Starting tomorrow, 1 December, the 256 Red Team opens one door a day until Christmas Eve. Each one is a vulnerability that has been fixed with the vendor, or a guide to closing a known gap on your own miners."
+coverImage: "/newsroom/red-team-advent-calendar-2026/og.png"
+ogImage: "/newsroom/red-team-advent-calendar-2026/og.png"
+featured: false
+---
+
+**Your miner should not be a mystery to you.**
+
+The 256 Red Team is the 256 Foundation's security research program. Since August 2026, we have been taking apart the closed firmware most of this industry runs on, testing it in an isolated lab, and reporting what we find to the companies that make it. Tomorrow, the first results go public.
+
+The [256 Red Team Advent Calendar](https://redteam.256foundation.org) opens one door every day at 14:00 UTC, from tomorrow, 1 December, to 24 December. Behind each door is one security story from Bitcoin mining firmware, hardware or pool software. Some are vulnerabilities we found and fixed together with the vendor. Others are well-known defaults that we think every miner owner should understand and lock down.
+
+This is not a list of names to shame. Every vendor in this calendar runs machines that keep Bitcoin secure, and several of them worked with us quickly and in good faith. The goal is simple: safer miners for everyone who runs them.
+
+**Open the calendar →** [redteam.256foundation.org](https://redteam.256foundation.org)
+
+## Two kinds of doors: findings and hardening
+
+Every door is one of two kinds, and each door says which one it is.
+
+**A finding** is a security vulnerability our team discovered. We reported it privately to the company or maintainer behind the product, and until the fix shipped, only we and they knew about it. They confirmed it and fixed it, and we shared our advisory with them to review before publishing. A finding door tells you what was wrong, who was affected, and which version to update to. Findings in closed-source products also get their own newsroom article with the full advisory, the vendor's fix and the disclosure timeline.
+
+**A hardening** door covers something that is already known in the community, or that a vendor chose on purpose. Think of an open management port, a default password, or an interface that answers without asking for a login. These behaviors are usually documented, or common knowledge among miners. They exist for good reasons: they make setup, recovery and fleet management easy. On a network that is not fully trusted, they are also a way in. Because these are deliberate design choices and not undisclosed vulnerabilities, they do not go through our coordinated disclosure process, and the design may well stay as it is. That is why a hardening door explains the trade-off and gives you the steps to lock down your own setup.
+
+We show both because both matter. Fixed bugs show the process works. Hardening shows that convenience has a cost, and that every miner owner can reduce it today.
+
+## How we got here
+
+**Four months, 102 findings, 256 commits.**
+
+The Red Team started on 7 August 2026 with one miner on a lab bench and a simple question: what is actually running on the machines that secure Bitcoin? By the end of November, the team had logged 102 findings and worked with at least six vendors and open-source projects. The research repository has 256 commits.
+
+Not every finding becomes a door. Some were duplicates or minor. Some are still being fixed, and those stay private until the vendor is ready. The 24 doors are the ones that are ready to share and that teach something useful.
+
+<table>
+  <thead>
+    <tr>
+      <th>Date</th>
+      <th>Milestone</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>7 Aug 2026</td>
+      <td>The Red Team starts. First authorized lab session on an Antminer, first firmware extracted. The same week, the scope widens to the major aftermarket firmwares and to our own open-source projects.</td>
+    </tr>
+    <tr>
+      <td>11 Aug 2026</td>
+      <td>First private disclosure sent to a firmware vendor. Two more vendor packages follow the next day.</td>
+    </tr>
+    <tr>
+      <td>13 Aug 2026</td>
+      <td>Research extends from miners to mining-pool software.</td>
+    </tr>
+    <tr>
+      <td>14 Aug 2026</td>
+      <td>Our own firmware, Mujina, gets its first Red Team fix.</td>
+    </tr>
+    <tr>
+      <td>16 Aug 2026</td>
+      <td>An isolated lab network, the "miner cage", goes into service, so no test ever touches a live network.</td>
+    </tr>
+    <tr>
+      <td>2 Sep 2026</td>
+      <td>A second pass re-tests earlier work across nine vendor and product areas.</td>
+    </tr>
+    <tr>
+      <td>9 Sep 2026</td>
+      <td>The first vendor fix from our reports ships publicly, in pool software.</td>
+    </tr>
+    <tr>
+      <td>21 Sep 2026</td>
+      <td>A firmware vendor ships an update that fixes the first issue we disclosed.</td>
+    </tr>
+    <tr>
+      <td>24 Nov 2026</td>
+      <td>Another firmware vendor ships a release with the fix for our report.</td>
+    </tr>
+    <tr>
+      <td>29 Nov 2026</td>
+      <td>Plain-language advisories are written, and vendors receive them to review before publication.</td>
+    </tr>
+    <tr>
+      <td>1 Dec 2026</td>
+      <td>Door 1 opens.</td>
+    </tr>
+    <tr>
+      <td>24 Dec 2026</td>
+      <td>The last and biggest door opens.</td>
+    </tr>
+  </tbody>
+</table>
+
+The timeline does not name vendors yet. Each vendor's name appears when its door opens.
+
+## How the calendar works
+
+A new door opens at [redteam.256foundation.org](https://redteam.256foundation.org) every day at 14:00 UTC, from 1 to 24 December.
+
+- **What is behind a door.** Each door has a festive title on the outside and the real story on the inside: what the issue is, which products it affects, whether it is a finding or a hardening, and what you should do. Finding doors name the fixed version. Each door links to the full advisory.
+- **Big findings get their own article.** A finding in a closed-source product is too important for a calendar tile alone. Each one also gets a dedicated newsroom article that documents the issue, the fix and how the disclosure went.
+- **What is in the calendar.** Nine findings, thirteen hardening doors, one tool release from the Red Team, and a recap on the 23rd.
+- **We start with ourselves.** Door 1 is a bug in our own open-source firmware, Mujina, which we have fixed. Before we point at anyone else, we fix our own code.
+- **Small to big.** The doors build up over the month, and the biggest story opens on 24 December.
+- **A door stays shut until it is ready.** We open a finding after the fix has shipped and the vendor has had a chance to review the advisory. If a vendor does not respond, we follow our disclosure policy: we warn affected operators privately, set a public release date, and publish when that date arrives, fixed or not. If a vendor is actively working on a fix and needs more time, the door stays wrapped and we say so.
+
+Follow along on X at [@256FOUNDATION](https://x.com/256FOUNDATION). If you find a security issue in any 256 Foundation project, write to [security@256foundation.org](mailto:security@256foundation.org).
+
+## Why we do this
+
+**This calendar exists to make mining safer.**
+
+Most of the world's hashrate runs on firmware its owners cannot read. When that firmware has a weak spot, every owner carries the risk without knowing it. We think owners deserve to know what runs on their machines, and vendors deserve a fair chance to fix problems before anyone else hears about them.
+
+Every finding follows our [Responsible Disclosure Policy](https://256foundation.org/security/disclosure-policy), adopted by our board on 24 November 2026. In short:
+
+- **Private first.** We reported each finding to the vendor or maintainer before telling anyone else, and gave them time to fix it.
+- **Fix first.** We give vendors time to fix before anything goes public.
+- **Lessons, not weapons.** We publish what was wrong and how to protect yourself. We do not publish exploit code, attack steps, or anyone's data.
+- **Credit where it is due.** When a vendor responds well, we say so on their door.
+
+We want to thank the vendors and maintainers who answered our reports, asked good questions and shipped fixes. Security is a shared job, and open conversation makes the whole network stronger.
+
+We also want to be honest: this work is not always smooth. Most of the software in this calendar is closed source, so we cannot fix it ourselves. We depend on vendors to act. Some answered within days. Some took months, and some have not answered at all. That is why many findings are not in this calendar yet. They will be published when they are fixed, or when our policy says users have waited long enough. Until then, we do our best with what we can share.
+
+**What you can do today**
+
+- **Miner owners:** update your firmware, change default passwords, keep miners on their own network, and mine to pools you trust.
+- **Vendors:** if you would like to talk about a door before or after it opens, our inbox is open.
+- **Researchers:** report issues in 256 Foundation projects to [security@256foundation.org](mailto:security@256foundation.org).
+
+**Open the calendar →** [redteam.256foundation.org](https://redteam.256foundation.org)
+
+**Support the Red Team →** [Become a supporter](https://256foundation.org/donate)

@@ -342,8 +342,8 @@ home page is the same control (photo overlays stay `onDark`).
 - Logo `dark`/`light` naming = artwork for light/dark backgrounds respectively.
 - Copy follows the private roadmap: no "passthrough", no per-person amounts, "Core
   Contributors".
-- **Newsroom categories** (5): Perspective, Foundation News, Project Update, Highlight,
-  Grant Announcement. Display names live in `categoryLabel()` in `lib/newsroom.ts`.
+- **Newsroom categories** (6): Perspective, Foundation News, Project Update, Highlight,
+  Grant Announcement, Security. Display names live in `categoryLabel()` in `lib/newsroomMeta.ts`.
   Only `grant-announcement` feeds the grants log; grants *received* (HRF, MARA) are
   Foundation News. Third-party grant amounts may stay in titles (MARA is exempt); the
   log itself never shows an amount.
