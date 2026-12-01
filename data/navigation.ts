@@ -32,6 +32,7 @@ export const footerCommunityLinks: NavItem[] = [
   { label: 'Group Chat', href: 'https://t.me/the256foundation', external: true },
   { label: 'Events Calendar', href: 'https://events.256foundation.org', external: true },
   { label: 'Hashdash', href: 'https://dash.256f.org', external: true },
+  { label: 'Red Team', href: 'https://redteam.256foundation.org', external: true },
   { label: 'POD256', href: 'https://www.pod256.org', external: true },
   { label: 'Newsletter', href: 'https://256foundation.substack.com', external: true },
   { label: 'X / Twitter', href: 'https://x.com/256FOUNDATION', external: true },
