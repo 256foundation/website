@@ -1,0 +1,166 @@
+---
+title: "Braiins Fixes Update Signature Vulnerability in Braiins OS+ for Amlogic Miners"
+date: "2026-12-14"
+author: "256 Foundation"
+category: "security"
+excerpt: "Braiins OS+ on Amlogic miners ran update code as root before checking its signature. Braiins fixed it in 26.11-plus. Who should update, and how disclosure went."
+featured: false
+---
+
+*A 256 Foundation Red Team finding, reported privately in August, is fixed in Braiins OS+ 26.11-plus and opens Door 14 of the Red Team Advent Calendar.*
+
+<table>
+  <thead>
+    <tr>
+      <th>Summary</th>
+      <th>Details</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Advisory ID</strong></td>
+      <td>RT-2026-034</td>
+    </tr>
+    <tr>
+      <td><strong>Vendor / product</strong></td>
+      <td>Braiins OS+ on Amlogic (am3-aml) control boards</td>
+    </tr>
+    <tr>
+      <td><strong>Affected</strong></td>
+      <td>26.07-plus and 26.08.1-plus</td>
+    </tr>
+    <tr>
+      <td><strong>Fixed in</strong></td>
+      <td>26.11-plus (released 2026-11-25)</td>
+    </tr>
+    <tr>
+      <td><strong>Severity</strong></td>
+      <td>High (CVSS 4.0, 8.5)</td>
+    </tr>
+    <tr>
+      <td><strong>Status</strong></td>
+      <td>Fixed, verified on live hardware (S19j Pro, 2026-12-12)</td>
+    </tr>
+    <tr>
+      <td><strong>Advisory</strong></td>
+      <td>
+
+[https://redteam.256foundation.org/advisories/RT-2026-034](https://redteam.256foundation.org/advisories/RT-2026-034)
+
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+Door 14 of the 256 Red Team Advent Calendar is a finding in Braiins OS+, replacement firmware for Antminers. On Amlogic (am3-aml) control boards, the updater did not check that an update package really came from Braiins, and it ran part of the package with root rights before any check. Braiins fixed this in Braiins OS+ 26.11-plus, released on 25 November 2026.
+
+When the calendar launched, we promised that findings in closed-source products would get their own article covering the issue, the fix and the disclosure timeline. This is that article.
+
+## What happened and who should act
+
+The updater on Amlogic boards checked no digital signature at all, and before deciding whether to install anything, it ran instructions from inside the package as root. That happened even in check-only mode, which is meant to inspect a package without installing it. Think of a mail room that follows the instructions inside a parcel before looking at the sender's seal.
+
+Anyone who could get a tampered package onto an affected miner, for example by tricking an owner into uploading it or by reaching the miner's management page, could take full control and, with a full install, replace its firmware. On a new or factory-reset miner with no password set, that is anyone on the same network ([RT-2026-011](https://redteam.256foundation.org/advisories/RT-2026-011)).
+
+Affected versions are Braiins OS+ 26.07-plus and 26.08.1-plus for Amlogic; the Zynq build was not affected. The advisory, [RT-2026-034](https://redteam.256foundation.org/advisories/RT-2026-034), is the full technical record, including what we did and did not test.
+
+**If you run Braiins OS+ on an Amlogic control board:**
+
+* Update to 26.11-plus or later.
+* Finish setup straight away on new or reset miners, and set a strong password.
+* Keep miner management on its own network, separate from guest Wi-Fi and everyday devices.
+* Only install updates from Braiins, and compare them with the checksum Braiins publishes.
+* Never use the force option with a package you don't fully trust.
+
+## How the disclosure went
+
+The 256 Foundation Red Team found and confirmed the issue on an Antminer S19j Pro on 12 August and reported it to Braiins privately the same day. Braiins answered within two days and asked for 90 days instead of 30 to work on it. It was a good-faith request. We agreed.
+
+On 2 September we rechecked the next release, 26.08.1-plus. It was still unfixed. On 30 October, ahead of the 90-day deadline, we asked Braiins for an update. On 10 November, Braiins told us its most recent release contained security-related changes, without details, and we asked whether this issue was fixed.
+
+Braiins shipped the fix in 26.11-plus on 25 November. We confirmed it by examining the software on 29 November and retested it on the same S19j Pro on 12 December: a genuine update installed normally, and our harmless unsigned test image was rejected before any of its code ran. On 10 December we sent Braiins the draft advisory for review. No comments came back before the review deadline.
+
+### Disclosure timeline
+
+<table>
+  <thead>
+    <tr>
+      <th>Date</th>
+      <th>Event</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>2026-08-12</td>
+      <td>Found and confirmed on an S19j Pro by the 256 Foundation Red Team; reported to Braiins</td>
+    </tr>
+    <tr>
+      <td>2026-08-14</td>
+      <td>Braiins asked for 90 days instead of 30 to work on it; we agreed</td>
+    </tr>
+    <tr>
+      <td>2026-09-02</td>
+      <td>Rechecked in the 26.08.1-plus software; still unfixed</td>
+    </tr>
+    <tr>
+      <td>2026-10-30</td>
+      <td>We asked Braiins for an update ahead of the 90-day deadline</td>
+    </tr>
+    <tr>
+      <td>2026-11-10</td>
+      <td>Braiins said it had made security-related changes in its most recent release, without details; we asked whether this issue was fixed</td>
+    </tr>
+    <tr>
+      <td>2026-11-25</td>
+      <td>Braiins released 26.11-plus with the fix (build dated 2026-11-24)</td>
+    </tr>
+    <tr>
+      <td>2026-11-29</td>
+      <td>Fix confirmed by examining the 26.11-plus software</td>
+    </tr>
+    <tr>
+      <td>2026-12-10</td>
+      <td>Draft advisory sent to Braiins for review, with publication planned for 2026-12-14</td>
+    </tr>
+    <tr>
+      <td>2026-12-12</td>
+      <td>Fix retested on the original S19j Pro: genuine signed update passed; unsigned web-confirmed and check-only tests were rejected before package code ran</td>
+    </tr>
+    <tr>
+      <td>2026-12-14</td>
+      <td>Review deadline (09:00 UTC) passed; no comments received from Braiins</td>
+    </tr>
+    <tr>
+      <td>2026-12-14</td>
+      <td>Published</td>
+    </tr>
+  </tbody>
+</table>
+
+As with any closed-source product, only the vendor could ship the fix. Our part was to report it, follow up and verify the result.
+
+A few related items remain open, and the advisory lists them: the updater's force option still skips the signature check; check-only mode now requires signed instructions but is still not a pure dry run; reinstalling an older, affected version brings the problem back; and the empty-password SSH login tracked separately as RT-2026-077 is still present in 26.11-plus. The 26.11 release notes do not describe this fix, and owners can't prioritize an update if they don't know why it matters.
+
+This finding was made by the 256 Foundation Red Team, led by Schnitzel. Thank you to Braiins for answering quickly, for being clear about the time it needed, and for shipping a fix that checks the Braiins signature before anything in a package runs, including in check-only mode. That change protects every owner running these machines, which is the outcome this work exists for.
+
+## Why the 256 Red Team exists
+
+Most of the hashrate securing Bitcoin runs on closed-source firmware. Closed code can be secure, but far fewer people can check it, so weak spots stay hidden longer and owners can't see what runs on their own machines.
+
+That gap is getting more dangerous. Decompilers and AI tools now make it fast for anyone to take firmware apart, including people who want to redirect hashrate or disrupt a mining farm and the energy systems around it. Someone should do that work first, in a lab, and give the results to the vendor.
+
+That is the 256 Red Team. Since August we have tested real machines in an isolated lab, reported privately, waited for fixes, and retested before publishing. With closed source it is slow, but it is white-hat work: harden the tools before bad actors find the gaps. That serves operators, vendors and the industry alike.
+
+Every project gets the same process and standards, our own included; Door 1 was a bug in Mujina. Our [disclosure policy](https://256foundation.org/security/disclosure-policy) sets the rules. We take money from anyone and influence from no one.
+
+**Miner owners:** update to 26.11-plus or later, using the checklist above.
+
+**Supporters:** fund this work at [https://www.256foundation.org/donate](https://www.256foundation.org/donate).
+
+**Vendors who make mining firmware:** talk to us at [security@256foundation.org](mailto:security@256foundation.org).
+
+Advent Calendar: [https://redteam.256foundation.org](https://redteam.256foundation.org)
+
+Advisory: [https://redteam.256foundation.org/advisories/RT-2026-034](https://redteam.256foundation.org/advisories/RT-2026-034)
+
+*The 256 Foundation is a 501(c)(3) nonprofit directly funding the core contributors building the open-source Bitcoin mining stack.*
