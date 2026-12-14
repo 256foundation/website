@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next'
 import { getAllPosts } from '@/lib/newsroom'
+import { challenges } from '@/data/challenges'
 
 const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://256foundation.org'
 
@@ -26,6 +27,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/community`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.8 },
     { url: `${baseUrl}/donate`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.9 },
     { url: `${baseUrl}/telehash`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${baseUrl}/challenges`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.7 },
+    ...challenges.map((challenge) => ({
+      url: `${baseUrl}/challenges/${challenge.slug}`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly' as const,
+      priority: challenge.status === 'open' ? 0.8 : 0.5,
+    })),
     { url: `${baseUrl}/faq`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.7 },
     { url: `${baseUrl}/contact`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.6 },
   ]
