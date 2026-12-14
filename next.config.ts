@@ -116,6 +116,19 @@ const nextConfig: NextConfig = {
       { source: "/projects/libre-board", destination: "https://libreboard.org", permanent: true },
       { source: "/projects/mujina", destination: "https://mujina.org", permanent: true },
       { source: "/projects/hydrapool", destination: "https://hydrapool.org", permanent: true },
+      // Door 14 was published and shared at the old slug. Keep that URL and its
+      // Open Graph image on the advisory slug. A trailing slash is already a
+      // permanent redirect to the slash-less path, which then hits this rule.
+      {
+        source: "/newsroom/red-team-braiins-os-update-fix",
+        destination: "/newsroom/advisory-2026-001-braiins",
+        permanent: true,
+      },
+      {
+        source: "/newsroom/red-team-braiins-os-update-fix/og.png",
+        destination: "/newsroom/advisory-2026-001-braiins/og.png",
+        permanent: true,
+      },
     ];
   },
 

@@ -4,8 +4,8 @@ date: "2026-12-14"
 author: "256 Foundation"
 category: "security"
 excerpt: "Braiins OS+ on Amlogic miners ran update code as root before checking its signature. Braiins fixed it in 26.11-plus. Who should update, and how disclosure went."
-coverImage: "/newsroom/red-team-braiins-os-update-fix/og.png"
-ogImage: "/newsroom/red-team-braiins-os-update-fix/og.png"
+coverImage: "/newsroom/advisory-2026-001-braiins/og.png"
+ogImage: "/newsroom/advisory-2026-001-braiins/og.png"
 featured: false
 ---
 
@@ -21,7 +21,7 @@ featured: false
   <tbody>
     <tr>
       <td><strong>Advisory ID</strong></td>
-      <td>RT-2026-034</td>
+      <td>256 Foundation Advisory 2026-001 (Red Team ID RT-2026-034)</td>
     </tr>
     <tr>
       <td><strong>Vendor / product</strong></td>
@@ -64,7 +64,9 @@ featured: false
 
 Door 14 of the 256 Red Team Advent Calendar is a finding in Braiins OS+, replacement firmware for Antminers. On Amlogic (am3-aml) control boards, the updater did not check that an update package really came from Braiins, and it ran part of the package with root rights before any check. Braiins fixed this in Braiins OS+ 26.11-plus, released on 25 November 2026.
 
-When the calendar launched, we promised that findings in closed-source products would get their own article covering the issue, the fix and the disclosure timeline. This is that article.
+This is the first vulnerability in commercial aftermarket miner firmware to open in the calendar, so we are announcing it here as well as in the advisory. The more owners who hear about it, the sooner affected miners get updated.
+
+When the calendar launched, we promised that findings like this would get their own article covering the issue, the fix and the disclosure timeline. This is that article.
 
 ## What happened and who should act
 
