@@ -23,6 +23,7 @@ export const footerResourcesLinks: NavItem[] = [
   { label: 'Grant announcements', href: '/grants/announcements' },
   { label: 'Transparency', href: '/transparency' },
   { label: 'Telehash', href: '/telehash' },
+  { label: 'Challenges', href: '/challenges' },
   { label: 'FAQ', href: '/faq' },
 ]
 
