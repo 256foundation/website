@@ -1,0 +1,186 @@
+---
+title: "Luxor Fixes Unsigned Firmware Updates in LuxOS"
+date: "2026-12-20"
+author: "256 Foundation"
+category: "security"
+excerpt: "Older LuxOS versions installed firmware updates without checking that they came from Luxor. Luxor fixed it with signed updates in 2026.9.21; who should act, and how the disclosure went."
+coverImage: "/newsroom/advisory-2026-002-luxor/og.png"
+ogImage: "/newsroom/advisory-2026-002-luxor/og.png"
+featured: false
+---
+
+*A 256 Foundation Red Team finding, reported privately in August, is fixed in LuxOS 2026.9.21 and opens Door 20 of the Red Team Advent Calendar.*
+
+<table>
+  <thead>
+    <tr>
+      <th>Summary</th>
+      <th>Details</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Advisory ID</strong></td>
+      <td>256 Foundation Advisory 2026-002 (Red Team ID RT-2026-037)</td>
+    </tr>
+    <tr>
+      <td><strong>Vendor / product</strong></td>
+      <td>Luxor LuxOS: over-the-air updater on Amlogic Antminers</td>
+    </tr>
+    <tr>
+      <td><strong>Affected</strong></td>
+      <td>Versions before 2026.9.21 (confirmed in 2026.7.31)</td>
+    </tr>
+    <tr>
+      <td><strong>Fixed in</strong></td>
+      <td>2026.9.21 (released 2026-09-21)</td>
+    </tr>
+    <tr>
+      <td><strong>Severity</strong></td>
+      <td>Critical (CVSS 4.0, 9.2)</td>
+    </tr>
+    <tr>
+      <td><strong>Status</strong></td>
+      <td>Fixed, verified in the software (2026.10.9 and 2026.11.9); smaller hardening points remain</td>
+    </tr>
+    <tr>
+      <td><strong>Advisory</strong></td>
+      <td>
+
+[https://redteam.256foundation.org/advisories/RT-2026-037](https://redteam.256foundation.org/advisories/RT-2026-037)
+
+      </td>
+    </tr>
+    <tr>
+      <td><strong>Disclosure policy</strong></td>
+      <td>
+
+[256 Foundation disclosure policy](https://256foundation.org/security/disclosure-policy)
+
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+Door 20 of the 256 Red Team Advent Calendar is a finding in LuxOS, Luxor's firmware for Antminers. In older versions, the miner downloaded and installed firmware updates without checking that they really came from Luxor. Luxor fixed this in LuxOS 2026.9.21, released on 21 September 2026, by signing its updates.
+
+Updates are the most trusted thing a miner does, so we are announcing this here as well as in the advisory. The more owners who hear about it, the sooner affected miners get updated.
+
+## What happened and who should act
+
+Before 2026.9.21, the LuxOS updater switched off the normal check that it was really talking to Luxor's server, and then checked each download only against a list from that same unchecked server. Think of a parcel that arrives with its own packing list in the same van: whoever takes over the van can swap both.
+
+Someone who could see and change a miner's traffic while it updated, such as someone else on the same network, a hacked router, a hostile hosting provider or whoever controls the DNS the miners rely on, could hand it their own firmware and take full, lasting control. It is not an attack from anywhere on the internet, but in a farm, one weak link sits in front of many machines.
+
+Affected versions are LuxOS before 2026.9.21. Since then, Luxor signs the list of available updates with a key only Luxor holds, and the miner checks that signature before trusting anything on it. The advisory, [RT-2026-037](https://redteam.256foundation.org/advisories/RT-2026-037), is the full technical record, including what we did and did not test.
+
+**If you run LuxOS:**
+
+- Update to 2026.9.21 or later, and do that first update on a network you trust: it still runs through the old updater.
+- Start with one non-critical miner, and check the version afterwards.
+- Lock down the management interface (ports 4028 and 8080) so only a trusted management computer can reach it ([RT-2026-036](https://redteam.256foundation.org/advisories/RT-2026-036)).
+- Update on purpose, and look into any miner that updates unexpectedly or suddenly shows an older version.
+- If you think a miner was tampered with before, reinstall it from a trusted image. Updating does not remove firmware an attacker already installed.
+
+## How the disclosure went
+
+We handled this finding under our [responsible disclosure policy](https://256foundation.org/security/disclosure-policy): a private report to the vendor first, time for the vendor to ship a fix, and publication only after we verified it.
+
+The 256 Foundation Red Team found the issue on 11 August and reported it to Luxor the same day. Luxor answered the next day, passed it to its firmware and security teams, and confirmed on 25 August that it was working on a fix.
+
+Luxor shipped the fix in 2026.9.21 on 21 September, and its release notes said so plainly. On 30 October, Luxor named 2026.9.21 as the fixed release and asked to review our advisory before publication. We confirmed the fix by examining the 2026.10.9 and 2026.11.9 software in November. On 10 December we sent Luxor the draft advisory for review and asked for comments by 17 December. No comments came back before the review deadline.
+
+Since the fix, Luxor has published four more releases, the latest on 12 December. Owners have had three months to update.
+
+### Disclosure timeline
+
+<table>
+  <thead>
+    <tr>
+      <th>Date</th>
+      <th>Event</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>2026-08-11</td>
+      <td>Found by the 256 Foundation Red Team and reported to Luxor</td>
+    </tr>
+    <tr>
+      <td>2026-08-12</td>
+      <td>Luxor acknowledged the report and passed it to its firmware and security teams</td>
+    </tr>
+    <tr>
+      <td>2026-08-25</td>
+      <td>Luxor confirmed it was working on a fix</td>
+    </tr>
+    <tr>
+      <td>2026-09-21</td>
+      <td>Luxor released LuxOS 2026.9.21 with signed updates</td>
+    </tr>
+    <tr>
+      <td>2026-10-26</td>
+      <td>Luxor told us the fix was in place</td>
+    </tr>
+    <tr>
+      <td>2026-10-29</td>
+      <td>We asked which release contained the fix and offered Luxor a review of this advisory</td>
+    </tr>
+    <tr>
+      <td>2026-10-30</td>
+      <td>Luxor named 2026.9.21 as the fixed release and asked to review this advisory before publication</td>
+    </tr>
+    <tr>
+      <td>2026-11-09/10</td>
+      <td>We reviewed a miner updated to 2026.10.9: signed updates confirmed in the software</td>
+    </tr>
+    <tr>
+      <td>2026-11-11</td>
+      <td>We reviewed the 2026.11.9 files: signatures valid, hardening points unchanged</td>
+    </tr>
+    <tr>
+      <td>2026-12-10</td>
+      <td>Draft advisory sent to Luxor for review, with comments requested by 2026-12-17 and publication planned for 2026-12-20</td>
+    </tr>
+    <tr>
+      <td>2026-12-12</td>
+      <td>Luxor published another LuxOS release (not reviewed by us), the fourth since the fix</td>
+    </tr>
+    <tr>
+      <td>2026-12-17</td>
+      <td>Review deadline (09:00 UTC) passed; no comments received from Luxor</td>
+    </tr>
+    <tr>
+      <td>2026-12-20</td>
+      <td>Published</td>
+    </tr>
+  </tbody>
+</table>
+
+As with any closed-source product, only the vendor could ship the fix. Our part was to report it, follow up and verify the result.
+
+A few smaller hardening points remain, and the advisory lists them: a miner on an older version makes its first update to a fixed version with its old updater, so that one update is still exposed; the updater still doesn't verify the server's certificate, which with signed updates only allows blocking or delaying them; we found no rule that rejects an older signed update list; and anyone who can reach the management interface can start a genuine update without a password. None of them lets anyone install fake firmware on a fixed miner.
+
+This finding was made by the 256 Foundation Red Team, led by Schnitzel. Thank you to Luxor for answering quickly and for fixing this with a proper signature check, documented in its release notes. That change protects every owner running these machines, which is the outcome this work exists for.
+
+## Why the 256 Red Team exists
+
+Most of the hashrate securing Bitcoin runs on closed-source firmware. Closed code can be secure, but far fewer people can check it, so weak spots stay hidden longer and owners can't see what runs on their own machines.
+
+That gap is getting more dangerous. Decompilers and AI tools now make it fast for anyone to take firmware apart, including people who want to redirect hashrate or disrupt a mining farm and the energy systems around it. Someone should do that work first, in a lab, and give the results to the vendor.
+
+That is the 256 Red Team. Since August we have tested real machines in an isolated lab, reported privately, waited for fixes, and retested before publishing. With closed source it is slow, but it is white-hat work: harden the tools before bad actors find the gaps. That serves operators, vendors and the industry alike.
+
+Every project gets the same process and standards, our own included; Door 1 was a bug in Mujina. Our [disclosure policy](https://256foundation.org/security/disclosure-policy) sets the rules. We take money from anyone and influence from no one.
+
+**Miner owners:** update to 2026.9.21 or later, using the checklist above.
+
+**Supporters:** fund this work at [https://www.256foundation.org/donate](https://www.256foundation.org/donate).
+
+**Vendors who make mining firmware:** talk to us at [security@256foundation.org](mailto:security@256foundation.org).
+
+Advent Calendar: [https://redteam.256foundation.org](https://redteam.256foundation.org)
+
+Advisory: [https://redteam.256foundation.org/advisories/RT-2026-037](https://redteam.256foundation.org/advisories/RT-2026-037)
+
+*The 256 Foundation is a 501(c)(3) nonprofit directly funding the core contributors building the open-source Bitcoin mining stack.*
