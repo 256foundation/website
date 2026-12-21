@@ -49,6 +49,25 @@
   font-family: 'Bridge Officer', var(--font-display);
 }
 
+/* ── Foldable-safe hero height ───────────────────────────────── */
+/* On short viewports (iPhone Duo inner screen, ~626 CSS px) and in
+   mobile Safari generally, vh units track the LARGE viewport and
+   ignore the browser's toolbars, pushing hero CTAs under the fold.
+   svh tracks the smallest visible viewport so the CTAs stay in view;
+   the vh declaration above it stays as a fallback for older browsers
+   that don't support dynamic viewport units. */
+.home-hero {
+  min-height: 92vh;
+  min-height: 92svh;
+}
+
+@media (min-width: 1024px) {
+  .home-hero {
+    min-height: 100vh;
+    min-height: 100svh;
+  }
+}
+
 /* ── Base styles ─────────────────────────────────────────────── */
 html {
   scroll-behavior: smooth;
