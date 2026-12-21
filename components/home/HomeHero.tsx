@@ -11,7 +11,7 @@ import PCBBackground from '@/components/ui/PCBBackground'
  */
 export default function HomeHero() {
   return (
-    <section className="relative flex min-h-[92vh] lg:min-h-screen items-center overflow-hidden">
+    <section className="relative flex home-hero items-center overflow-hidden">
       <Image
         src="/home-hero.webp"
         alt="The 256 Foundation Development Kit running in the open"
