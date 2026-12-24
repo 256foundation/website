@@ -1,0 +1,174 @@
+---
+title: "MicroBT Fixes Writable Update Server for WhatsMinerTool"
+date: "2026-12-24"
+author: "256 Foundation"
+category: "security"
+excerpt: "One of MicroBT's three download servers for WhatsMinerTool updates and WhatsMiner firmware accepted uploads with the login built into every copy of the tool. MicroBT closed the upload access on 30 November 2026; who should check their machines, and how the disclosure went."
+coverImage: "/newsroom/advisory-2026-003-microbt/og.png"
+ogImage: "/newsroom/advisory-2026-003-microbt/og.png"
+featured: false
+---
+
+*A 256 Foundation Red Team finding, reported privately in August, has been fixed on MicroBT's servers and opens Door 24, the last door of the Red Team Advent Calendar.*
+
+<table>
+  <thead>
+    <tr>
+      <th>Summary</th>
+      <th>Details</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Advisory ID</strong></td>
+      <td>256 Foundation Advisory 2026-003 (Red Team ID RT-2026-073)</td>
+    </tr>
+    <tr>
+      <td><strong>Vendor / product</strong></td>
+      <td>MicroBT: download servers for WhatsMinerTool updates and WhatsMiner firmware</td>
+    </tr>
+    <tr>
+      <td><strong>Affected</strong></td>
+      <td>One of MicroBT's three FTP distribution servers, writable with the login built into every copy of WhatsMinerTool (confirmed in August and October 2026)</td>
+    </tr>
+    <tr>
+      <td><strong>Fixed in</strong></td>
+      <td>Server-side change by MicroBT (2026-11-30); no tool or firmware update needed for the fix</td>
+    </tr>
+    <tr>
+      <td><strong>Severity</strong></td>
+      <td>High (CVSS 4.0, 7.2)</td>
+    </tr>
+    <tr>
+      <td><strong>Status</strong></td>
+      <td>Fixed, verified by the Red Team (2026-11-30)</td>
+    </tr>
+    <tr>
+      <td><strong>Advisory</strong></td>
+      <td>
+
+[https://redteam.256foundation.org/advisories/RT-2026-073](https://redteam.256foundation.org/advisories/RT-2026-073)
+
+      </td>
+    </tr>
+    <tr>
+      <td><strong>Disclosure policy</strong></td>
+      <td>
+
+[256 Foundation disclosure policy](https://256foundation.org/security/disclosure-policy)
+
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+Door 24 of the 256 Red Team Advent Calendar is a finding in the way WhatsMinerTool, MicroBT's free Windows program for managing WhatsMiner fleets, gets its updates and miner firmware. Every copy of the tool contains the same login to MicroBT's download servers. On one of the three servers, that login could also upload files, into the folder that holds the tool's updater and miner firmware. MicroBT closed the upload access on 30 November 2026, and we confirmed the fix the same day. MicroBT has since told us it shut down the service completely.
+
+The program that manages a farm is trusted with every miner in it, so we are announcing this here as well as in the advisory. The more owners who hear about it, the sooner anyone who might be affected checks their machines.
+
+## What happened and who should act
+
+WhatsMinerTool logs in to MicroBT's download servers with a username and password built into every copy. That is normal for downloading. But on one server, the same login could also write to the folder MicroBT distributes the tool's updater and miner firmware from. Think of a warehouse whose pickup door also let anyone carry boxes in, onto the shelves the delivery vans load from.
+
+So anyone who downloaded the tool could have replaced the tool's updater or a firmware file on that server, and customers whose tool fetched that file later would have received the replacement. A management computer usually holds the keys to a whole farm: miner addresses and passwords, pool settings and network access to every machine. We never replaced or changed any of MicroBT's files, and we don't know whether anyone else used the upload access before it was closed.
+
+We also found no hidden remote control or "kill switch" in WhatsMinerTool 9.2.5, and no sign that any of this was deliberate. The advisory, [RT-2026-073](https://redteam.256foundation.org/advisories/RT-2026-073), is the full technical record, including what we did and did not test.
+
+**If you manage WhatsMiners with WhatsMinerTool:**
+
+- If you installed tool updates or firmware through WhatsMinerTool before 30 November 2026, compare the versions with MicroBT's current official release, and reinstall from a fresh official download if in doubt.
+- Download WhatsMinerTool and firmware only from MicroBT's official download page, and check in Windows that the tool is signed by MicroBT. Updating from inside the tool may no longer work now that the old download service is shut down.
+- Run WhatsMinerTool on a dedicated management computer, with network access only to your miners.
+- Try new firmware on a few miners first, and keep a known-good file to roll back to.
+- Watch your miners' pool settings and hashrate with monitoring that does not depend on the management computer.
+
+## How the disclosure went
+
+We handled this finding as a coordinated disclosure: a private report to the vendor first, time to fix it, and publication only after the fix was confirmed.
+
+The 256 Foundation Red Team found the issue on 23 August and reported it to MicroBT on 26 August. MicroBT acknowledged the report within days, and on 1 September we sent the full technical report to MicroBT's firmware team.
+
+Then it went quiet. MicroBT later told us its spam filter had caught our messages. On 27 October the server still accepted uploads, and on 18 November we told MicroBT we would publish on 30 November, fixed or not.
+
+On 30 November, shortly before we were due to publish, MicroBT replied that it had disabled write access for the tool's download account on all three servers. We confirmed that the same day and held off publication. On 19 December we sent MicroBT the draft advisory for review. It replied on 22 December without asking for changes, and told us it had shut down the FTP service. We have not checked the shutdown ourselves.
+
+### Disclosure timeline
+
+<table>
+  <thead>
+    <tr>
+      <th>Date</th>
+      <th>Event</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>2026-08-23</td>
+      <td>Found by the 256 Foundation Red Team</td>
+    </tr>
+    <tr>
+      <td>2026-08-26</td>
+      <td>Reported to MicroBT</td>
+    </tr>
+    <tr>
+      <td>2026-08-31</td>
+      <td>MicroBT acknowledged the report and asked to be put in touch with our researchers</td>
+    </tr>
+    <tr>
+      <td>2026-09-01</td>
+      <td>Full technical report sent to MicroBT's firmware team</td>
+    </tr>
+    <tr>
+      <td>2026-10-27</td>
+      <td>Still open: the server still accepted uploads</td>
+    </tr>
+    <tr>
+      <td>2026-11-18</td>
+      <td>We told MicroBT we planned to publish on 2026-11-30, fixed or not</td>
+    </tr>
+    <tr>
+      <td>2026-11-30</td>
+      <td>MicroBT replied that it had disabled write access on all three servers; we confirmed the fix the same day and held off publication</td>
+    </tr>
+    <tr>
+      <td>2026-12-19</td>
+      <td>Draft advisory sent to MicroBT for review</td>
+    </tr>
+    <tr>
+      <td>2026-12-22</td>
+      <td>MicroBT replied without requesting changes and told us it had shut down the FTP service</td>
+    </tr>
+    <tr>
+      <td>2026-12-24</td>
+      <td>Published</td>
+    </tr>
+  </tbody>
+</table>
+
+As with any closed-source product, only the vendor could ship the fix. Our part was to report it, follow up and verify the result. Because the fix was on MicroBT's servers, owners don't need to update anything for it. Because we can't know whether anyone else used the upload access while it was open, we suggest checking anything installed through the tool before 30 November.
+
+This finding was made by the 256 Foundation Red Team. Thank you to MicroBT for closing the upload access on all three servers and for reviewing the advisory before publication, and to Foundry Digital for introducing us to MicroBT.
+
+## Why the 256 Red Team exists
+
+Most of the hashrate securing Bitcoin runs on closed-source firmware and tools. Closed code can be secure, but far fewer people can check it, so weak spots stay hidden longer and owners can't see what runs on their own machines.
+
+That gap is getting more dangerous. Decompilers and AI tools now make it fast for anyone to take firmware and tools apart, including people who want to redirect hashrate or disrupt a mining farm and the energy systems around it. Someone should do that work first and give the results to the vendor.
+
+That is the 256 Red Team. Since August we have studied real machines and tools, reported privately and worked with vendors on fixes before publishing. With closed source it is slow, but it is white-hat work: harden the tools before bad actors find the gaps. That serves operators, vendors and the industry alike.
+
+Every project gets the same process and standards, our own included; Doors 1 and 22 were bugs in Mujina, our own firmware. We take money from anyone and influence from no one.
+
+This was the last door of the calendar, but it is not the end of the work. Nobody else is doing this for Bitcoin mining: taking the industry's machines and tools apart, reporting privately, and staying with the vendor until the gap is closed. We are white hats. The point is not to catch anyone out; it is to harden mining for every operator, from one machine at home to the largest farms. The Red Team's work continues in 2027.
+
+**Miner owners:** if you used WhatsMinerTool before 30 November, work through the checklist above.
+
+**Supporters:** fund this work at [https://www.256foundation.org/donate](https://www.256foundation.org/donate).
+
+**Vendors who make mining firmware and tools:** talk to us at [security@256foundation.org](mailto:security@256foundation.org).
+
+Advent Calendar: [https://redteam.256foundation.org](https://redteam.256foundation.org)
+
+Advisory: [https://redteam.256foundation.org/advisories/RT-2026-073](https://redteam.256foundation.org/advisories/RT-2026-073)
+
+*The 256 Foundation is a 501(c)(3) nonprofit directly funding the core contributors building the open-source Bitcoin mining stack.*
